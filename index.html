@@ -465,6 +465,27 @@
       /* overlays */
       .overlay{ position:fixed; inset:0; background:rgba(3,6,14,.88); display:none; align-items:center; justify-content:center; z-index:50; padding:1rem; }
       .overlay.on{ display:flex; }
+      /* Moneda visible de Apuesta: overlay dorado con la moneda girando (regla de Decro 2026-11-30) */
+      .coinov{ position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; background:rgba(3,6,14,.72); cursor:pointer; }
+      .coinov.on{ display:flex; }
+      .coinov-inner{ text-align:center; }
+      .coinov-coin{ width:150px; height:150px; margin:0 auto; border-radius:50%;
+        background:radial-gradient(circle at 35% 30%, #fde68a, #d4a017 55%, #8a6408);
+        border:5px solid #fde68a; box-shadow:0 0 44px rgba(212,160,23,.55), inset 0 0 22px rgba(0,0,0,.35);
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Orbitron"; font-size:1.5rem; font-weight:900; color:#241a05; }
+      .coinov-coin.spin{ animation:coinspin .28s linear infinite; }
+      @keyframes coinspin{ 0%{transform:rotateY(0deg) scale(1);} 50%{transform:rotateY(90deg) scale(.82);} 100%{transform:rotateY(180deg) scale(1);} }
+      .coinov-coin.cruz{ background:radial-gradient(circle at 35% 30%, #d7dee8, #7d8aa0 55%, #3c4658); border-color:#c3ccd9; box-shadow:0 0 44px rgba(125,138,160,.5), inset 0 0 22px rgba(0,0,0,.35); color:#10151f; }
+      .coinov-res{ margin-top:.9rem; font-family:"Orbitron"; font-size:1.9rem; font-weight:900; color:#fde68a; text-shadow:0 0 18px rgba(212,160,23,.8); }
+      .coinov-res.cruz{ color:#c3ccd9; text-shadow:0 0 18px rgba(125,138,160,.8); }
+      .coinov-lbl{ margin-top:.35rem; color:var(--ink-dim); font-size:.98rem; }
+      .coinov-hint{ margin-top:.55rem; color:var(--ink-dim); font-size:.82rem; opacity:.75; }
+      /* Mini-moneda del aviso en línea (el rival la ve en su hoja) */
+      .coinmini{ width:84px; height:84px; margin:.4rem auto .2rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Orbitron"; font-weight:900; font-size:1rem; }
+      .coinmini.cara{ background:radial-gradient(circle at 35% 30%, #fde68a, #d4a017 55%, #8a6408); border:4px solid #fde68a; color:#241a05; box-shadow:0 0 26px rgba(212,160,23,.5); }
+      .coinmini.cruz{ background:radial-gradient(circle at 35% 30%, #d7dee8, #7d8aa0 55%, #3c4658); border:4px solid #c3ccd9; color:#10151f; box-shadow:0 0 26px rgba(125,138,160,.45); }
+      @media (max-width:820px){ .coinov-coin{ width:118px; height:118px; font-size:1.2rem; } .coinov-res{ font-size:1.5rem; } }
       /* Pasa-y-juega: el cambio de jugador tapa TODO con negro sólido, sin que se vea el tablero ni las manos */
       .overlay.privacy{ background:#000; padding:0; }
       .overlay.privacy .sheet{ background:#050505; border-color:#262626; box-shadow:none; color:#f2f2f2; }
@@ -2117,7 +2138,7 @@
           <li><b>Los 22 mazos oficiales:</b> Virus, Algoritmo, Sobrecarga, Enjambre, Espectro, Clon, Cuántico, Sinapsis, Tiempo, Ping, Battle Royale, RPG, VHS, Hacker, Roedor, Troll, Aventurero, RAR, Trueque y Apuesta, más los híbridos Virus + Sobrecarga y VHS + Espectro.</li>
           <li><b>🗜️ Compresión (RAR):</b> las cartas RAR del Extra Deck tienen <b>Rango</b> en vez de Nivel. Se invocan por <b>Compresión</b>: apila <b>2 unidades RAR boca arriba del mismo Nivel</b> y coloca el jefe de Rango encima; las 2 unidades quedan debajo de él como <b>Archivos</b>. Para activar el efecto del jefe, <b>desprendes 1 Archivo</b> de debajo: el efecto se activa y ese Archivo va al <b>Cementerio</b>. La Compresión no gasta tu invocación normal del turno. Ojo: WinRAR es de <b>Rango 8</b> pero se comprime con 2 unidades de <b>Nivel 4</b>, como dice su carta.</li>
           <li><b>🔀 Intercambio (Trueque):</b> las cartas Trueque intercambian cartas con el rival: manos completas, unidades del campo, la carta superior de los mazos o cartas entre tu mano y tu Cementerio. Nunca intercambian ATK/DEF ni dan control temporal: la unidad intercambiada cambia de controlador de forma permanente, pero sigue siendo de su dueño original (si es destruida va al Cementerio de su dueño; si vuelve a la mano, va a la mano de su dueño).</li>
-          <li><b>🪙 Apuesta (Azar):</b> las cartas Apuesta apuestan Integridad a cara o cruz: si aciertas la moneda, el efecto se cumple; si fallas, pagas lo apostado. La moneda se lanza una sola vez por apuesta y su resultado queda en el registro del duelo.</li>
+          <li><b>🪙 Apuesta (Azar):</b> las cartas Apuesta apuestan Integridad a cara o cruz: si aciertas la moneda, el efecto se cumple; si fallas, pagas lo apostado. La moneda se lanza una sola vez por apuesta y su resultado queda en el registro del duelo. Cada lanzamiento muestra una moneda dorada con el resultado (cara o cruz) antes de seguir el duelo.</li>
           <li><b>Polémica (Troll):</b> los contadores de Polémica se colocan sobre las unidades y cada unidad pierde <b>300 ATK por cada contador de Polémica</b> que tenga. Cartas como Troll Tormenta de Comentarios o Rey de los Hilos retiran todos los contadores del campo para convertirlos en destrucción o en daño (igual que Corrupción: nunca en cartas boca abajo).</li>
           <li><b>🎲 Tirada (Aventurero):</b> muchas cartas Aventurero tiran un <b>d20</b> al invocarse, al atacar o al activarse: <b>15+</b> efecto fuerte, <b>2–14</b> efecto normal y <b>1</b> pifia (el efecto falla). Las probabilidades son: normal <b>65%</b>, fuerte <b>30%</b> y pifia <b>5%</b>. Mientras <b>Dragón de la Suerte</b> esté boca arriba en tu campo, tus tiradas ganan <b>+2</b> y las bandas se aplican sobre el resultado modificado: un 13 natural cuenta como 15 (fuerte) y un 1 natural cuenta como 3 (ya no es pifia). Cada vez que una de tus tiradas sale 15+, <b>Tesoro de la Mazmorra</b> te da 500 de Integridad. El resultado del dado se muestra en el registro y con un aviso 🎲.</li>
           <li><b>Palabras clave:</b> <b>Eco</b> (Espectro: efecto al ir al cementerio), <b>Respawn</b> (Battle Royale: vuelve con −500 ATK), <b>Nivel</b> (RPG: +300 ATK al destruir en batalla), <b>Congelar</b> (Ping y Tiempo: la unidad no ataca en su próximo turno), <b>Copia</b> (Clon: al copiar un efecto, las referencias al arquetipo rival se leen como «Clon» y los efectos de invocación copiados se disparan al copiar — regla aprobada 2026-11-27), <b>Superposición</b> (Cuántico: elige 1 de 2 efectos), <b>Interferencia</b> (VHS: apaga los efectos de 1 unidad rival al invocar) y <b>Hackeo</b> (Hacker: roba el control de 1 unidad rival hasta el final del turno) y <b>Madriguera</b> (Roedor: la unidad se coloca boca abajo en Defensa sin disparar nada y su efecto se activa cuando se voltea boca arriba: al invocarla por volteo a Ataque, al ser revelada en batalla o con cartas como Madriguera Profunda) y <b>Cebo</b> (Troll: cuando un Troll es seleccionado como objetivo de un ataque, dispara su efecto de castigo; también se dispara si estaba boca abajo y la batalla lo voltea. Troll de Puente es la excepción: su efecto es de volteo, destruye 1 unidad del rival al voltearse boca arriba.) y <b>Tirada</b> (Aventurero: tira un d20; 15+ efecto fuerte, 2–14 normal, 1 pifia; Dragón de la Suerte da +2 a tus tiradas).</li>
@@ -2208,6 +2229,7 @@
     <!-- pass-device / generic overlay -->
     <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
     <div class="toast" id="toast"></div>
+    <div class="coinov" id="coinOverlay"><div class="coinov-inner"><div class="coinov-coin" id="coinOvCoin">?</div><div class="coinov-res" id="coinOvRes"></div><div class="coinov-lbl" id="coinOvLbl"></div><div class="coinov-hint" id="coinOvHint"></div></div></div>
     <!-- Dado d20 visible (Aventurero): rueda y cae en el número de la Tirada -->
     <div class="dicepop" id="dicePop" aria-live="polite">
       <div class="dicewrap">
@@ -7078,12 +7100,46 @@ function apCoinFlip(P,opts,cb){
   };
   if(MODE==="online"&&P===viewer()){
     /* En línea el resultado viaja al rival (kind "apCoin", como
-       tokenPirata) para que ambos clientes vean LA MISMA moneda. */
-    passToResponder(otherOf(P),"<h2>🪙 Moneda de Apuesta</h2><p>"+esc(P.name)+" lanza una moneda de Apuesta…</p>",function(){ proceed(); },{kind:"apCoin",actor:G.players.indexOf(P),result:result,label:opts.label||""});
+       tokenPirata) para que ambos clientes vean LA MISMA moneda.
+       La moneda también se ve en TU pantalla (visual, no bloquea:
+       el duelo sigue cuando el rival confirma el aviso). */
+    showApCoin(P,result,win,opts.label,function(){});
+    passToResponder(otherOf(P),"<h2>🪙 Moneda de Apuesta</h2><p>"+esc(P.name)+" lanza una moneda de Apuesta…</p>",function(){ closeApCoin(); proceed(); },{kind:"apCoin",actor:G.players.indexOf(P),result:result,label:opts.label||""});
     return;
   }
-  proceed();
+  showApCoin(P,result,win,opts.label,proceed);
 }
+/* Moneda VISIBLE de Apuesta (regla de Decro 2026-11-30): cada
+   lanzamiento de apCoin muestra la moneda dorada girando y su
+   resultado (CARA/CRUZ) antes de que el duelo siga. No bloquea:
+   se cierra sola (~1,8 s: 0,8 s de giro + 1 s de resultado) o al
+   tocarla, y el duelo continúa con done(). done se llama UNA sola
+   vez (guarda finished; los dos temporizadores se limpian al cerrar). */
+var _coinOvSpin=null,_coinOvTimer=null;
+function showApCoin(P,result,win,label,done){
+  done=done||function(){};
+  var ov=$("coinOverlay"); if(!ov){done();return;}
+  closeApCoin(); /* por si quedara una moneda anterior: limpia sus temporizadores sin llamar a su done (esa cadena ya avanzó) */
+  var coin=$("coinOvCoin"),res=$("coinOvRes"),lbl=$("coinOvLbl");
+  var cara=(result==="cara");
+  var finished=false;
+  var finish=function(){ if(finished)return; finished=true; if(_coinOvSpin){clearTimeout(_coinOvSpin);_coinOvSpin=null;} if(_coinOvTimer){clearTimeout(_coinOvTimer);_coinOvTimer=null;} ov.classList.remove("on"); done(); };
+  coin.textContent="?"; coin.className="coinov-coin spin";
+  res.textContent=""; res.className="coinov-res";
+  lbl.textContent=(P?P.name:"")+" lanza una moneda"+(label?" ("+label+")":"")+"…";
+  $("coinOvHint").textContent="Toca para continuar";
+  ov.classList.add("on");
+  ov.onclick=finish;
+  _coinOvSpin=setTimeout(function(){
+    coin.classList.remove("spin"); coin.classList.add(cara?"cara":"cruz");
+    coin.textContent=cara?"CARA":"CRUZ";
+    res.textContent=cara?"¡CARA!":"¡CRUZ!";
+    res.classList.add(cara?"cara":"cruz");
+    lbl.textContent=(P?P.name:"")+(win?" gana la apuesta.":" pierde la apuesta.")+(label?" ("+label+")":"");
+    _coinOvTimer=setTimeout(finish,1000);
+  },800);
+}
+function closeApCoin(){ var ov=$("coinOverlay"); if(!ov)return; if(_coinOvSpin){clearTimeout(_coinOvSpin);_coinOvSpin=null;} if(_coinOvTimer){clearTimeout(_coinOvTimer);_coinOvTimer=null;} ov.classList.remove("on"); }
 /* Destruye n unidades del rival (Crupier Neural 803): la IA apunta a
    la de mayor ATK; el humano elige objetivo cada vez. */
 function apDestroyFoeUnits(P,n,done){
@@ -12237,7 +12293,8 @@ function onlinePromptHtml(d){
     return "<h2>⏸️ Desconexión Temporal</h2><p>"+actor+" colocó una carta boca abajo. Tu Protocolo «Desconexión Temporal» puede desterrarla: volverá al campo después de 2 turnos.</p><div class='detailfx'>"+esc(dc.txt)+"</div><br><button class='primary' id='respYes'>Activar Desconexión Temporal</button> <button id='respNo'>No activar</button>";
   }
   if(d.kind==="apCoin"){
-    return "<h2>🪙 Moneda de Apuesta</h2><p>"+actor+" lanzó una moneda de Apuesta y salió <b>"+(d.result==="cara"?"¡cara!":"¡cruz!")+"</b>.</p><br><button class='primary' id='respNo'>Entendido</button>";
+    var apCara=d.result==="cara";
+    return "<h2>🪙 Moneda de Apuesta</h2><div class='coinmini "+(apCara?"cara":"cruz")+"'>"+(apCara?"CARA":"CRUZ")+"</div><p>"+actor+" lanzó una moneda de Apuesta y salió <b>"+(apCara?"¡cara!":"¡cruz!")+"</b>.</p><br><button class='primary' id='respNo'>Entendido</button>";
   }
   if(d.kind==="ap808"){
     var tc8b=CARDS["c900001808"]; if(!tc8b)return null;

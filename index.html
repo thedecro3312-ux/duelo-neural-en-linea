@@ -2113,11 +2113,12 @@
           <li><b>Información de cartas:</b> en pantallas anchas, pasa el ratón sobre cualquier carta del tablero, de las pilas o de tu mano para ver su imagen, ATK/DEF y efecto completo en el panel de la izquierda del tablero.</li>
           <li><b>Sonido:</b> el duelo tiene efectos de sonido (invocar, atacar, robar, activar…). Puedes silenciarlos con el botón 🔊 Sonido junto al botón de fase.</li>
           <li><b>Corrupción (Virus):</b> una unidad con 3 contadores de Corrupción se destruye al final del turno.</li>
+          <li><b>Contadores y cartas boca abajo:</b> ningún contador (ni de Corrupción ni de Polémica) puede colocarse en una carta boca abajo. Al elegir objetivo no se puede elegir una carta boca abajo, y los efectos que ponen contadores a «cada carta rival» o a «todas las cartas» saltan las boca abajo; solo las cartas boca arriba los reciben. Una carta que ya tenía contadores y se voltea boca abajo los conserva.</li>
           <li><b>Los 22 mazos oficiales:</b> Virus, Algoritmo, Sobrecarga, Enjambre, Espectro, Clon, Cuántico, Sinapsis, Tiempo, Ping, Battle Royale, RPG, VHS, Hacker, Roedor, Troll, Aventurero, RAR, Trueque y Apuesta, más los híbridos Virus + Sobrecarga y VHS + Espectro.</li>
           <li><b>🗜️ Compresión (RAR):</b> las cartas RAR del Extra Deck tienen <b>Rango</b> en vez de Nivel. Se invocan por <b>Compresión</b>: apila <b>2 unidades RAR boca arriba del mismo Nivel</b> y coloca el jefe de Rango encima; las 2 unidades quedan debajo de él como <b>Archivos</b>. Para activar el efecto del jefe, <b>desprendes 1 Archivo</b> de debajo: el efecto se activa y ese Archivo va al <b>Cementerio</b>. La Compresión no gasta tu invocación normal del turno. Ojo: WinRAR es de <b>Rango 8</b> pero se comprime con 2 unidades de <b>Nivel 4</b>, como dice su carta.</li>
           <li><b>🔀 Intercambio (Trueque):</b> las cartas Trueque intercambian cartas con el rival: manos completas, unidades del campo, la carta superior de los mazos o cartas entre tu mano y tu Cementerio. Nunca intercambian ATK/DEF ni dan control temporal: la unidad intercambiada cambia de controlador de forma permanente, pero sigue siendo de su dueño original (si es destruida va al Cementerio de su dueño; si vuelve a la mano, va a la mano de su dueño).</li>
           <li><b>🪙 Apuesta (Azar):</b> las cartas Apuesta apuestan Integridad a cara o cruz: si aciertas la moneda, el efecto se cumple; si fallas, pagas lo apostado. La moneda se lanza una sola vez por apuesta y su resultado queda en el registro del duelo.</li>
-          <li><b>Polémica (Troll):</b> los contadores de Polémica se colocan sobre las unidades y cada unidad pierde <b>300 ATK por cada contador de Polémica</b> que tenga. Cartas como Troll Tormenta de Comentarios o Rey de los Hilos retiran todos los contadores del campo para convertirlos en destrucción o en daño.</li>
+          <li><b>Polémica (Troll):</b> los contadores de Polémica se colocan sobre las unidades y cada unidad pierde <b>300 ATK por cada contador de Polémica</b> que tenga. Cartas como Troll Tormenta de Comentarios o Rey de los Hilos retiran todos los contadores del campo para convertirlos en destrucción o en daño (igual que Corrupción: nunca en cartas boca abajo).</li>
           <li><b>🎲 Tirada (Aventurero):</b> muchas cartas Aventurero tiran un <b>d20</b> al invocarse, al atacar o al activarse: <b>15+</b> efecto fuerte, <b>2–14</b> efecto normal y <b>1</b> pifia (el efecto falla). Las probabilidades son: normal <b>65%</b>, fuerte <b>30%</b> y pifia <b>5%</b>. Mientras <b>Dragón de la Suerte</b> esté boca arriba en tu campo, tus tiradas ganan <b>+2</b> y las bandas se aplican sobre el resultado modificado: un 13 natural cuenta como 15 (fuerte) y un 1 natural cuenta como 3 (ya no es pifia). Cada vez que una de tus tiradas sale 15+, <b>Tesoro de la Mazmorra</b> te da 500 de Integridad. El resultado del dado se muestra en el registro y con un aviso 🎲.</li>
           <li><b>Palabras clave:</b> <b>Eco</b> (Espectro: efecto al ir al cementerio), <b>Respawn</b> (Battle Royale: vuelve con −500 ATK), <b>Nivel</b> (RPG: +300 ATK al destruir en batalla), <b>Congelar</b> (Ping y Tiempo: la unidad no ataca en su próximo turno), <b>Copia</b> (Clon: al copiar un efecto, las referencias al arquetipo rival se leen como «Clon» y los efectos de invocación copiados se disparan al copiar — regla aprobada 2026-11-27), <b>Superposición</b> (Cuántico: elige 1 de 2 efectos), <b>Interferencia</b> (VHS: apaga los efectos de 1 unidad rival al invocar) y <b>Hackeo</b> (Hacker: roba el control de 1 unidad rival hasta el final del turno) y <b>Madriguera</b> (Roedor: la unidad se coloca boca abajo en Defensa sin disparar nada y su efecto se activa cuando se voltea boca arriba: al invocarla por volteo a Ataque, al ser revelada en batalla o con cartas como Madriguera Profunda) y <b>Cebo</b> (Troll: cuando un Troll es seleccionado como objetivo de un ataque, dispara su efecto de castigo; también se dispara si estaba boca abajo y la batalla lo voltea. Troll de Puente es la excepción: su efecto es de volteo, destruye 1 unidad del rival al voltearse boca arriba.) y <b>Tirada</b> (Aventurero: tira un d20; 15+ efecto fuerte, 2–14 normal, 1 pifia; Dragón de la Suerte da +2 a tus tiradas).</li>
         </ul>
@@ -8110,7 +8111,7 @@ function fieldFxAvailable(P){
   if(!P||!P.fzone||P.fzoneUsed)return false;
   var O=otherOf(P);
   switch(P.fzone){
-    case "c900000021": return O.field.some(Boolean); /* Virus: necesita 1 unidad rival */
+    case "c900000021": return O.field.some(function(u){return u&&!u.faceDown;}); /* Virus: necesita 1 unidad rival boca arriba (los contadores no se ponen en cartas boca abajo) */
     case "c900000126": return firstFreeNormal(P)>=0&&P.hand.some(function(h){return CARDS[h].t==="U"&&CARDS[h].a==="enjambre"&&(CARDS[h].lv||99)<=3;}); /* Enjambre */
     case "c900000323": return P.deck.length>0; /* Algoritmo */
     case "c900000518": return P.field.some(function(u){return u&&CARDS[u.id].a==="clon";})&&O.field.some(Boolean); /* Clon */
@@ -8125,12 +8126,12 @@ function activateFieldFx(P){
   if(!P.fzone||P.fzoneUsed)return;
   var O=otherOf(P), id=P.fzone;
   if(id==="c900000021"){ /* Virus — Red Infectada: 1 contador de Corrupción a 1 unidad rival */
-    if(!O.field.some(Boolean))return;
+    if(!O.field.some(function(u){return u&&!u.faceDown;}))return; /* los contadores no se ponen en cartas boca abajo */
     P.fzoneUsed=true;
     if(P.ai||!canChoose(P)){
-      var vz=-1,va=-1; O.field.forEach(function(x,i){if(x&&effAtk(O,x)>va){va=effAtk(O,x);vz=i;}});
+      var vz=-1,va=-1; O.field.forEach(function(x,i){if(x&&!x.faceDown&&effAtk(O,x)>va){va=effAtk(O,x);vz=i;}});
       if(vz>=0){O.field[vz].counters+=1;log("☣ Red Infectada pone 1 contador de Corrupción en "+CARDS[O.field[vz].id].n+" ("+O.field[vz].counters+" en total).");}
-    } else startTargeting("☣ Red Infectada: elige 1 unidad rival que recibe 1 contador de Corrupción",O.field.map(function(x,i){return x?{side:"opp",zone:i,kind:"unit"}:null;}).filter(Boolean),function(sel){sel.player.field[sel.zone].counters+=1;log("☣ Red Infectada pone 1 contador de Corrupción en "+CARDS[sel.player.field[sel.zone].id].n+" ("+sel.player.field[sel.zone].counters+" en total).");render();});
+    } else startTargeting("☣ Red Infectada: elige 1 unidad rival boca arriba que recibe 1 contador de Corrupción",O.field.map(function(x,i){return x&&!x.faceDown?{side:"opp",zone:i,kind:"unit"}:null;}).filter(Boolean),function(sel){var tu=sel.player.field[sel.zone];if(tu&&!tu.faceDown){tu.counters+=1;log("☣ Red Infectada pone 1 contador de Corrupción en "+CARDS[tu.id].n+" ("+tu.counters+" en total).");}else log("☣ Red Infectada: la unidad elegida estaba boca abajo y no recibe contadores.");render();});
   }
   else if(id==="c900000126"){ /* Enjambre — La Colmena: invoca 1 Enjambre Nv.3 o menor de la mano */
     if(firstFreeNormal(P)<0)return;
@@ -8789,7 +8790,7 @@ function onSummonFx(P,unit,zone,copiedC){
   var aE=copiedC?CARDS[unit.id].a:c.a; /* copia adaptada: el arquetipo efectivo es el de la carta que copia; sin copia, aE===c.a y la vía normal no cambia */
   var srcId=copiedC?unit.copiedId:unit.id; /* id efectivo del efecto: el copiado en la vía copiada, el propio en la normal */
   if(c.fx&&/invocad/i.test(c.txt||""))logEffect(G.players.indexOf(P), c.n, "efecto al invocarse"); /* solo las cartas cuyo texto es un efecto al invocarse; los pasivos no se anuncian */
-  function cntAll(n){O.field.forEach(function(u){if(u)u.counters+=n;});if(n)log("☣ "+c.n+" pone "+n+" contador(es) de Corrupción en las unidades de "+O.name+".");}
+  function cntAll(n){O.field.forEach(function(u){if(u&&!u.faceDown)u.counters+=n;});if(n)log("☣ "+c.n+" pone "+n+" contador(es) de Corrupción en las unidades boca arriba de "+O.name+".");}
   switch(c.fx){
     case "ddos": cntAll(1); break;
     case "rar701": chooseSummonFromHand(P,function(h){return CARDS[h].t==="U"&&CARDS[h].a===aE&&(CARDS[h].lv||99)===4;},"RAR Archivo Comprimido — Elige 1 unidad RAR de Nivel 4 de tu mano"); break;
@@ -8906,10 +8907,10 @@ function onSummonFx(P,unit,zone,copiedC){
       if(O.hand.length){
         var afterRansom=function(d){
           if(d&&CARDS[d].t==="U"){
-            var ts=O.field.map(function(u,i){return u?i:-1;}).filter(function(i){return i>=0;});
+            var ts=O.field.map(function(u,i){return u&&!u.faceDown?i:-1;}).filter(function(i){return i>=0;}); /* los contadores no se ponen en cartas boca abajo */
             if(ts.length){
-              if(canChoose(P)){startTargeting("Elige la unidad rival que recibe 1 contador de Corrupción",ts.map(function(i){return {side:"opp",zone:i,kind:"unit"};}),function(sel){sel.player.field[sel.zone].counters+=1;log("☣ Ransomware pone 1 contador de Corrupción en "+CARDS[sel.player.field[sel.zone].id].n+".");render();});}
-              else{O.field[ts[0]].counters+=1;log("☣ Y pone 1 contador de Corrupción en "+CARDS[O.field[ts[0]].id].n+".");}
+              if(canChoose(P)){startTargeting("Elige la unidad rival boca arriba que recibe 1 contador de Corrupción",ts.map(function(i){return {side:"opp",zone:i,kind:"unit"};}),function(sel){var tu=sel.player.field[sel.zone];if(tu&&!tu.faceDown){tu.counters+=1;log("☣ Ransomware pone 1 contador de Corrupción en "+CARDS[tu.id].n+".");}else log("☣ Ransomware: la unidad elegida estaba boca abajo y no recibe contadores.");render();});}
+              else{var ru=O.field[ts[0]];if(ru&&!ru.faceDown){ru.counters+=1;log("☣ Y pone 1 contador de Corrupción en "+CARDS[ru.id].n+".");}}
             }
           }
           render();
@@ -9150,7 +9151,7 @@ function onSummonFx(P,unit,zone,copiedC){
       destroyFieldCard(O); /* el Campo también cae: cuenta como Programa */
       log("💥 "+c.n+" destruye todos los Programas y Protocolos de "+O.name+"."); break;
     case "reviveMultiDefSummon": reviveMulti(P,c.amt||2,aE,99,"def",function(){render();}); break;
-    case "polemAllSummon": O.field.forEach(function(x){if(x)x.polem=(x.polem||0)+(c.amt||2);}); log("🔥 "+c.n+" coloca "+(c.amt||2)+" contadores de Polémica en cada unidad de "+O.name+"."); break;
+    case "polemAllSummon": O.field.forEach(function(x){if(x&&!x.faceDown)x.polem=(x.polem||0)+(c.amt||2);}); log("🔥 "+c.n+" coloca "+(c.amt||2)+" contadores de Polémica en cada unidad boca arriba de "+O.name+"."); break;
     case "polemBurnSummon":
       var pbT=totalPolem(); G.players.forEach(function(X){X.field.forEach(function(x){if(x)x.polem=0;});});
       if(pbT){damage(O,pbT*200,c.n);log("🔥 "+c.n+" retira los "+pbT+" contadores de Polémica del campo: "+(pbT*200)+" de daño a "+O.name+".");} break;
@@ -9212,9 +9213,9 @@ function onFlipFx(P,unit,zone){
       break;
     case "flipBuffSelf": unit.temp+=(c.amt||500); log("💪 "+c.n+" gana "+(c.amt||500)+" ATK hasta el final del turno (ATK "+effAtk(P,unit)+")."); break;
     case "flipPolem":
-      if(O.field.some(Boolean)){
-        if(P.ai||!canChoose(P)){var pz=-1,pa=-1;O.field.forEach(function(x,i){if(x&&effAtk(O,x)>pa){pa=effAtk(O,x);pz=i;}});if(pz>=0){O.field[pz].polem=(O.field[pz].polem||0)+2;log("🔥 "+c.n+" coloca 2 contadores de Polémica en "+CARDS[O.field[pz].id].n+".");}}
-        else startTargeting("Elige la unidad rival que recibe 2 contadores de Polémica",O.field.map(function(x,i){return x?{side:"opp",zone:i,kind:"unit"}:null;}).filter(Boolean),function(sel){sel.player.field[sel.zone].polem=(sel.player.field[sel.zone].polem||0)+2;log("🔥 "+CARDS[unit.id].n+" coloca 2 contadores de Polémica en "+CARDS[sel.player.field[sel.zone].id].n+".");render();});
+      if(O.field.some(function(x){return x&&!x.faceDown;})){ /* los contadores no se ponen en cartas boca abajo */
+        if(P.ai||!canChoose(P)){var pz=-1,pa=-1;O.field.forEach(function(x,i){if(x&&!x.faceDown&&effAtk(O,x)>pa){pa=effAtk(O,x);pz=i;}});if(pz>=0){O.field[pz].polem=(O.field[pz].polem||0)+2;log("🔥 "+c.n+" coloca 2 contadores de Polémica en "+CARDS[O.field[pz].id].n+".");}}
+        else startTargeting("Elige la unidad rival boca arriba que recibe 2 contadores de Polémica",O.field.map(function(x,i){return x&&!x.faceDown?{side:"opp",zone:i,kind:"unit"}:null;}).filter(Boolean),function(sel){var tu=sel.player.field[sel.zone];if(tu&&!tu.faceDown){tu.polem=(tu.polem||0)+2;log("🔥 "+CARDS[unit.id].n+" coloca 2 contadores de Polémica en "+CARDS[tu.id].n+".");}else log("🔥 "+CARDS[unit.id].n+": la unidad elegida estaba boca abajo y no recibe contadores de Polémica.");render();});
       }
       break;
     case "flipDestroyUnit":
@@ -9433,7 +9434,7 @@ function respondToSummon(summoner,unit,zone,done){
         R.back[bi]=null; R.gy.push(b.id);
         log("⚡ "+R.name+" activa su Protocolo "+c.n+"."); feedOnActivate(R); onFoeActivate(R);
         logProtocol(G.players.indexOf(R), c.n, "respuesta a una invocación");
-        if(c.fx==="pantalla"&&summoner.field[zone]===unit){unit.counters+=2;log("☣ "+CARDS[unit.id].n+" recibe 2 contadores de Corrupción.");}
+        if(c.fx==="pantalla"&&summoner.field[zone]===unit){if(unit.faceDown){log("☣ Pantalla Azul: "+CARDS[unit.id].n+" está boca abajo y no recibe contadores de Corrupción.");}else{unit.counters+=2;log("☣ "+CARDS[unit.id].n+" recibe 2 contadores de Corrupción.");}}
         if(c.fx==="antivirus"&&summoner.field[zone]===unit){log("🛡️ Antivirus Total destruye "+CARDS[unit.id].n+".");destroyUnit(summoner,zone,false);}
         if(c.fx==="cortocircuito"){damage(summoner,600,"Cortocircuito");if(summoner.field[zone]===unit){unit.perm-=400;log("⚡ "+CARDS[unit.id].n+" pierde 400 ATK (permanente: el texto oficial de Cortocircuito no marca duración).");}}
         if(c.fx==="protoSummonBurn"){damage(summoner,c.amt||600,c.n);if(summoner.field[zone]===unit){unit.perm-=(c.cap||400);log("⚡ "+CARDS[unit.id].n+" pierde "+(c.cap||400)+" ATK.");}}
@@ -9629,7 +9630,7 @@ function feedOnActivate(P){
   var O=otherOf(P); if(!O)return;
   var feeds=O.back.filter(function(b){return b&&!b.faceDown&&CARDS[b.id].fx==="trollNoFeed";}).length;
   for(var f=0;f<feeds;f++){
-    var tz=-1,ta=-1; P.field.forEach(function(x,i){if(x&&effAtk(P,x)>ta){ta=effAtk(P,x);tz=i;}});
+    var tz=-1,ta=-1; P.field.forEach(function(x,i){if(x&&!x.faceDown&&effAtk(P,x)>ta){ta=effAtk(P,x);tz=i;}}); /* los contadores no se ponen en cartas boca abajo */
     if(tz>=0){P.field[tz].polem=(P.field[tz].polem||0)+1;log("🚫 No Alimentes al Troll: "+CARDS[P.field[tz].id].n+" recibe 1 contador de Polémica por la activación de "+P.name+".");}
   }
   if(feeds)render();
@@ -9653,16 +9654,16 @@ function feedOnActivate(P){
    mayor ATK, como el resto de objetivos automáticos). */
 function applyCorruption(sel,n){
   var targetP=sel.player;
-  if(sel.kind==="unit"){var u=targetP.field[sel.zone];if(u){u.counters+=n;return CARDS[u.id].n;}}
-  else if(sel.kind==="back"){var b=targetP.back[sel.zone];if(b){b.counters=(b.counters||0)+n;return b.faceDown?"un Protocolo boca abajo de "+targetP.name:CARDS[b.id].n;}}
+  if(sel.kind==="unit"){var u=targetP.field[sel.zone];if(u){if(u.faceDown)return null;u.counters+=n;return CARDS[u.id].n;}} /* regla: ningún contador en una carta boca abajo */
+  else if(sel.kind==="back"){var b=targetP.back[sel.zone];if(b){if(b.faceDown)return null;b.counters=(b.counters||0)+n;return CARDS[b.id].n;}}
   else if(sel.kind==="field"){targetP.fzoneCounters=(targetP.fzoneCounters||0)+n;return CARDS[targetP.fzone].n+" (Campo)";}
   return "una carta de "+targetP.name;
 }
 function chooseCorruption(chooser,targetP,n,label,unitsOnly){
   var valid=[];
-  targetP.field.forEach(function(u,i){if(u)valid.push({side:"opp",zone:i,kind:"unit"});});
+  targetP.field.forEach(function(u,i){if(u&&!u.faceDown)valid.push({side:"opp",zone:i,kind:"unit"});}); /* los contadores no se ponen en cartas boca abajo */
   if(!unitsOnly){
-    targetP.back.forEach(function(b,i){if(b)valid.push({side:"opp",zone:i,kind:"back"});});
+    targetP.back.forEach(function(b,i){if(b&&!b.faceDown)valid.push({side:"opp",zone:i,kind:"back"});});
     if(targetP.fzone)valid.push({side:"opp",zone:0,kind:"field"});
   }
   if(!valid.length)return;
@@ -9670,12 +9671,14 @@ function chooseCorruption(chooser,targetP,n,label,unitsOnly){
     var bz=-1,ba=-1;
     valid.forEach(function(v){if(v.kind==="unit"){var a=effAtk(targetP,targetP.field[v.zone]);if(a>ba){ba=a;bz=v.zone;}}});
     var sel=bz>=0?{player:targetP,zone:bz,kind:"unit"}:{player:targetP,zone:valid[0].zone,kind:valid[0].kind};
-    log("☣ "+label+" pone "+n+" contador(es) de Corrupción en "+applyCorruption(sel,n)+".");
+    var placed=applyCorruption(sel,n);
+    log(placed?("☣ "+label+" pone "+n+" contador(es) de Corrupción en "+placed+"."):("☣ "+label+": la carta elegida estaba boca abajo y no recibe contadores."));
     render();
   };
   if(canChoose(chooser)&&valid.length>1&&!G.targeting){
-    startTargeting(label+": elige la carta de "+targetP.name+" que recibe "+n+" contador(es) de Corrupción",valid,function(sel){
-      log("☣ "+label+" pone "+n+" contador(es) de Corrupción en "+applyCorruption(sel,n)+".");
+    startTargeting(label+": elige la carta boca arriba de "+targetP.name+" que recibe "+n+" contador(es) de Corrupción",valid,function(sel){
+      var placed=applyCorruption(sel,n);
+      log(placed?("☣ "+label+" pone "+n+" contador(es) de Corrupción en "+placed+"."):("☣ "+label+": la carta elegida estaba boca abajo y no recibe contadores."));
       render();
     });
   } else auto();
@@ -9683,11 +9686,11 @@ function chooseCorruption(chooser,targetP,n,label,unitsOnly){
 /* Corrupción en TODAS las cartas rivales (Glitch Supremo ×1, Kernel y
    Plaga Final ×2): unidades, zona trasera y Campo. */
 function corruptAllCards(targetP,n,label){
-  targetP.field.forEach(function(u){if(u)u.counters+=n;});
-  targetP.back.forEach(function(b){if(b)b.counters=(b.counters||0)+n;});
+  targetP.field.forEach(function(u){if(u&&!u.faceDown)u.counters+=n;}); /* los contadores no se ponen en cartas boca abajo */
+  targetP.back.forEach(function(b){if(b&&!b.faceDown)b.counters=(b.counters||0)+n;});
   if(targetP.fzone)targetP.fzoneCounters=(targetP.fzoneCounters||0)+n;
-  if(typeof G!=="undefined"&&G&&G.is2v2){ var _mate=G.players.filter(function(X){return X!==targetP&&X.team===targetP.team;})[0]; if(_mate){ _mate.back.forEach(function(b){if(b)b.counters=(b.counters||0)+n;}); if(_mate.fzone)_mate.fzoneCounters=(_mate.fzoneCounters||0)+n; } } /* Tag Duel 2v2: la trasera y el Campo del OTRO rival también reciben contadores (las unidades ya están en el campo compartido) */
-  log("☣ "+label+" pone "+n+" contador(es) de Corrupción en TODAS las cartas de "+targetP.name+" (unidades, zona trasera y Campo).");
+  if(typeof G!=="undefined"&&G&&G.is2v2){ var _mate=G.players.filter(function(X){return X!==targetP&&X.team===targetP.team;})[0]; if(_mate){ _mate.back.forEach(function(b){if(b&&!b.faceDown)b.counters=(b.counters||0)+n;}); if(_mate.fzone)_mate.fzoneCounters=(_mate.fzoneCounters||0)+n; } } /* Tag Duel 2v2: la trasera y el Campo del OTRO rival también reciben contadores (las unidades ya están en el campo compartido) */
+  log("☣ "+label+" pone "+n+" contador(es) de Corrupción en todas las cartas boca arriba de "+targetP.name+" (unidades, zona trasera y Campo).");
 }
 function onFoeActivate(P){
   if(!P||!G||G.over)return;
@@ -9805,7 +9808,7 @@ function programValid(P,id){
     case "rarComprimirTodo": return P.hand.length>=2&&firstFreeNormal(P)>=0&&P.deck.some(function(x){return CARDS[x].t==="U"&&CARDS[x].a==="rar"&&CARDS[x].lv===4;});
     case "rarCopia": return P.back.indexOf(null)>=0;
     case "rarDescompRapida": return P.field.some(function(x){return x&&(x.files||[]).length>0;});
-    case "propagacion": return O.field.some(Boolean);
+    case "propagacion": return O.field.some(function(u){return u&&!u.faceDown;}); /* los contadores no se ponen en cartas boca abajo */
     case "codigocorrupto": return O.field.some(function(u){return u&&u.counters>=2;});
     case "reinicio": return G.players.some(function(X){return X.field.some(function(u){return u&&u.counters>=3;});});
     case "corrupersist": return P.back.indexOf(null)>=0;
@@ -10012,7 +10015,7 @@ function resolveProgram(P,handIdx){
     startTargeting(prompt,valid,cb);
   }
   switch(c.fx){
-    case "propagacion": O.field.forEach(function(u){if(u)u.counters+=1;}); log("☣ Propagación Masiva: +1 contador a todas las unidades de "+O.name+"."); toGY(); break;
+    case "propagacion": O.field.forEach(function(u){if(u&&!u.faceDown)u.counters+=1;}); log("☣ Propagación Masiva: +1 contador a todas las unidades boca arriba de "+O.name+"."); toGY(); break;
     case "rarComprimirTodo": toGY(); chooseDiscard(P,{title:"RAR Comprimir Todo",prompt:"Descarta 1 carta para invocar 1 unidad RAR de Nivel 4 desde tu mazo."},function(d){
       if(!d)return;
       if(canChoose(P))chooseSummonFromDeck(P,function(x){return CARDS[x].t==="U"&&CARDS[x].a==="rar"&&CARDS[x].lv===4;},"RAR Comprimir Todo: elige la unidad RAR de Nivel 4 que invocas desde tu mazo",function(){render();}); /* el dueño ELIGE qué unidad RAR trae (antes salía siempre la de mayor ATK) */
@@ -11315,8 +11318,8 @@ function fireCebo(D,zone,atkP,atkU,atkZone){
       if(atkP.gy.length){var bi2=Math.floor(Math.random()*atkP.gy.length);var bg=atkP.gy.splice(bi2,1)[0];atkP.banished.push({id:bg,fd:false});log("🚫 Troll Anónimo destierra "+CARDS[bg].n+" del cementerio de "+atkP.name+": sale del juego.");}
       break;
     case "ceboPolemAllFoe":
-      atkP.field.forEach(function(x){if(x)x.polem=(x.polem||0)+1;});
-      log("🔥 Troll de la Polémica coloca 1 contador de Polémica en cada unidad de "+atkP.name+".");
+      atkP.field.forEach(function(x){if(x&&!x.faceDown)x.polem=(x.polem||0)+1;});
+      log("🔥 Troll de la Polémica coloca 1 contador de Polémica en cada unidad boca arriba de "+atkP.name+".");
       break;
   }
   D.field.forEach(function(x){ if(x&&CARDS[x.id].fx==="trollSpammer"&&!fxBlocked(D,x))damage(atkP,300,"Troll Spammer"); });

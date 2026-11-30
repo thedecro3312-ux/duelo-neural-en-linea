@@ -2141,7 +2141,7 @@
           <li><b>🔀 Intercambio (Trueque):</b> las cartas Trueque intercambian cartas con el rival: manos completas, unidades del campo, la carta superior de los mazos o cartas entre tu mano y tu Cementerio. Nunca intercambian ATK/DEF ni dan control temporal: la unidad intercambiada cambia de controlador de forma permanente, pero sigue siendo de su dueño original (si es destruida va al Cementerio de su dueño; si vuelve a la mano, va a la mano de su dueño).</li>
           <li><b>🪙 Apuesta (Azar):</b> las cartas Apuesta apuestan Integridad a cara o cruz: si aciertas la moneda, el efecto se cumple; si fallas, pagas lo apostado. La moneda se lanza una sola vez por apuesta y su resultado queda en el registro del duelo. Cada lanzamiento muestra una moneda dorada con el resultado (cara o cruz) antes de seguir el duelo.</li>
           <li><b>📧 Spam (Saturación):</b> las cartas Spam inundan el <b>campo del rival</b> con <b>fichas Spam</b> (0 ATK / 0 DEF, no pueden atacar) que ocupan sus zonas y estorban. Si una ficha no cabe, el spam sobrante se convierte en daño directo a su Integridad.</li>
-          <li><b>Fichas Spam — reglas:</b> no pueden ocupar la <b>Zona Extra</b> (máximo 5 fichas en el campo rival); <b>sí</b> pueden usarse como tributo para invocar unidades de Nivel 5 en adelante, pero <b>nunca</b> como material de Evolución para IAs Superiores; <b>sí</b> valen como material de Compresión (RAR); <b>Reportar Spam</b> roba 1 carta por cada 2 fichas destruidas, redondeando hacia abajo (3 fichas → 1 carta).</li>
+          <li><b>Fichas Spam — reglas:</b> no pueden ocupar la <b>Zona Extra</b> (máximo 5 fichas en el campo rival); <b>sí</b> pueden usarse como tributo para invocar unidades de Nivel 5 en adelante, pero <b>nunca</b> como material de Evolución para IAs Superiores; <b>sí</b> valen como material de Compresión (RAR); <b>Reportar Spam</b> roba 1 carta por cada 2 fichas destruidas, redondeando hacia abajo (3 fichas → 1 carta). Con <b>Filtro de Spam</b> activo, el rival no puede <b>sacrificar</b> las fichas que controla, pero <b>sí</b> puede destruirlas con sus efectos.</li>
           <li><b>Polémica (Troll):</b> los contadores de Polémica se colocan sobre las unidades y cada unidad pierde <b>300 ATK por cada contador de Polémica</b> que tenga. Cartas como Troll Tormenta de Comentarios o Rey de los Hilos retiran todos los contadores del campo para convertirlos en destrucción o en daño (igual que Corrupción: nunca en cartas boca abajo).</li>
           <li><b>🎲 Tirada (Aventurero):</b> muchas cartas Aventurero tiran un <b>d20</b> al invocarse, al atacar o al activarse: <b>15+</b> efecto fuerte, <b>2–14</b> efecto normal y <b>1</b> pifia (el efecto falla). Las probabilidades son: normal <b>65%</b>, fuerte <b>30%</b> y pifia <b>5%</b>. Mientras <b>Dragón de la Suerte</b> esté boca arriba en tu campo, tus tiradas ganan <b>+2</b> y las bandas se aplican sobre el resultado modificado: un 13 natural cuenta como 15 (fuerte) y un 1 natural cuenta como 3 (ya no es pifia). Cada vez que una de tus tiradas sale 15+, <b>Tesoro de la Mazmorra</b> te da 500 de Integridad. El resultado del dado se muestra en el registro y con un aviso 🎲.</li>
           <li><b>Palabras clave:</b> <b>Eco</b> (Espectro: efecto al ir al cementerio), <b>Respawn</b> (Battle Royale: vuelve con −500 ATK), <b>Nivel</b> (RPG: +300 ATK al destruir en batalla), <b>Congelar</b> (Ping y Tiempo: la unidad no ataca en su próximo turno), <b>Copia</b> (Clon: al copiar un efecto, las referencias al arquetipo rival se leen como «Clon» y los efectos de invocación copiados se disparan al copiar — regla aprobada 2026-11-27), <b>Superposición</b> (Cuántico: elige 1 de 2 efectos), <b>Interferencia</b> (VHS: apaga los efectos de 1 unidad rival al invocar) y <b>Hackeo</b> (Hacker: roba el control de 1 unidad rival hasta el final del turno) y <b>Madriguera</b> (Roedor: la unidad se coloca boca abajo en Defensa sin disparar nada y su efecto se activa cuando se voltea boca arriba: al invocarla por volteo a Ataque, al ser revelada en batalla o con cartas como Madriguera Profunda) y <b>Cebo</b> (Troll: cuando un Troll es seleccionado como objetivo de un ataque, dispara su efecto de castigo; también se dispara si estaba boca abajo y la batalla lo voltea. Troll de Puente es la excepción: su efecto es de volteo, destruye 1 unidad del rival al voltearse boca arriba.) y <b>Tirada</b> (Aventurero: tira un d20; 15+ efecto fuerte, 2–14 normal, 1 pifia; Dragón de la Suerte da +2 a tus tiradas).</li>
@@ -2701,7 +2701,7 @@ var CARDS = {
  "c900002016":{n:"Spam Bandeja Saturada",a:"spam",t:"U",lv:8,atk:2800,def:2400,fx:"spamSaturada",txt:"Al invocarse, invoca fichas Spam en el campo del rival hasta llenarlo; por cada ficha que no quepa, tu rival pierde 500 Integridad."},
  "c900002017":{n:"Spam ¡Suscríbete Ya!",a:"spam",t:"P",fx:"suscribete",cont:true,txt:"Programa continuo. Al final de cada turno del rival, invoca de modo especial 1 ficha Spam en su campo; si no hay espacio, tu rival pierde 300 Integridad. Solo puedes activar 1 «¡Suscríbete Ya!» por duelo."},
  "c900002018":{n:"Spam Buzón Lleno",a:"spam",t:"P",fx:"buzonLleno",txt:"Si el rival controla 3 o más fichas Spam, roba 2 cartas."},
- "c900002019":{n:"Spam Filtro de Spam",a:"spam",t:"P",fx:"filtroSpam",cont:true,txt:"Programa continuo. Las fichas Spam que controle el rival no pueden ser sacrificadas ni destruidas por efectos del rival."},
+ "c900002019":{n:"Spam Filtro de Spam",a:"spam",t:"P",fx:"filtroSpam",cont:true,txt:"Programa continuo. Las fichas Spam que controle el rival no pueden ser sacrificadas."},
  "c900002020":{n:"Spam Reportar Spam",a:"spam",t:"T",fx:"reportarSpam",txt:"Destruye todas las fichas Spam del campo y roba 1 carta por cada 2 fichas destruidas (redondeo hacia abajo)."},
  "c900002021":{n:"Spam ¡Ganaste un Premio!",a:"spam",t:"T",fx:"premioSpam",txt:"Si el rival controla 2 o más fichas Spam: tu rival pierde 600 Integridad y robas 1 carta."},
  "c900002022":{n:"Spam El Gran Spam",a:"spam",t:"E",lv:10,atk:3200,def:2800,fx:"granSpamFinal",txt:"Al ser invocado por Evolución, invoca fichas Spam en el campo del rival hasta llenarlo; por cada ficha que no quepa, tu rival pierde 600 Integridad."},
@@ -6607,13 +6607,9 @@ function countAllSpamTokens(){ var seen=[], n=0; G.players.forEach(function(X){ 
 function spamFiltroActiveAgainst(P){ /* ¿algún rival de P tiene Filtro de Spam boca arriba? */
   return foesOf(P).some(function(R){ return R.back.some(function(b){ return b&&!b.faceDown&&CARDS[b.id]&&CARDS[b.id].fx==="filtroSpam"; }); });
 }
-function spamFiltroBlocksToken(controllerP,actor){
-  if(!spamFiltroActiveAgainst(controllerP))return false;
-  /* el dueño del Filtro sí puede destruirlas con sus efectos (Buzón Reventado, Reportar Spam, Correo No Deseado, Oferta) */
-  var owners=foesOf(controllerP).filter(function(R){ return R.back.some(function(b){ return b&&!b.faceDown&&CARDS[b.id]&&CARDS[b.id].fx==="filtroSpam"; }); });
-  if(actor&&owners.indexOf(actor)>=0)return false;
-  return true;
-}
+/* Nerf v130: Filtro de Spam ya NO bloquea destruir las fichas con efectos
+   del rival; solo impide SACRIFICARLAS (tributo). El bloqueo de tributo
+   vive en beginSummon/doSummon/aiSummonStep usando spamFiltroActiveAgainst. */
 /* Coloca n fichas Spam en el campo rival (zonas 0-4, nunca la Zona Extra).
    Devuelve cuántas se colocaron. Cada ficha que no cabe hace overflowDmg
    de daño al rival (300 por defecto; 400/500/600 según la carta).
@@ -8082,9 +8078,8 @@ function auditCounts(P){
 function destroyUnit(P,zone,byBattle,actor){
   var u=P.field[zone]; if(!u)return null;
   var c=CARDS[u.id];
-  /* Ficha Spam (026): no es una carta real — nunca va al Cementerio, no dispara Eco ni protecciones. Filtro de Spam bloquea su destrucción por efectos del rival (la batalla sí puede destruirla). */
+  /* Ficha Spam (026): no es una carta real — nunca va al Cementerio, no dispara Eco ni protecciones. Los efectos del rival SÍ pueden destruirla aunque Filtro de Spam esté activo (nerf v130); Filtro solo impide sacrificarla. */
   if(isSpamToken(u)){
-    if(!byBattle&&spamFiltroBlocksToken(P,actor)){ log("🚫 Filtro de Spam: la ficha Spam no puede ser destruida por efectos del rival."); render(); return null; }
     P.field[zone]=null; destroyLinkedEquips(u.uid); sfx("destroy");
     log("💨 La ficha Spam de "+P.name+" se disipa.");
     render(); return u;
@@ -8901,7 +8896,9 @@ function beginSummon(handIdx,pos){
   if(need===0){doSummon(P,handIdx,pos,[]);return;}
   var chosen=[];
   toast("Elige "+need+" unidad(es) para sacrificar",3000);
-  var _ownTrib=function(u){return !!u;}; /* Tag Duel 2v2: en el campo compartido puedes sacrificar CUALQUIER unidad de tu equipo, también las de tu compañero (en 1v1 equivale a lo de siempre) */
+  var _filtroTrib=spamFiltroActiveAgainst(P); /* Nerf v130: si un rival tiene Filtro de Spam boca arriba, las fichas Spam de tu campo NO se pueden sacrificar */
+  var _ownTrib=function(u){return !!u&&!(_filtroTrib&&isSpamToken(u));}; /* Tag Duel 2v2: en el campo compartido puedes sacrificar CUALQUIER unidad de tu equipo, también las de tu compañero (en 1v1 equivale a lo de siempre) */
+  if(!P.field.some(function(u){return _ownTrib(u);})){ toast("No tienes unidades que puedas sacrificar"+(_filtroTrib?" (Filtro de Spam protege las fichas)":"")+".",3000); return; }
   function pickTrib(sel){
     chosen.push(sel.zone);
     if(chosen.length<need){
@@ -8915,6 +8912,8 @@ function beginSummon(handIdx,pos){
 }
 function doSummon(P,handIdx,pos,tributes){
   if(P.summonLocked){log("⏳ "+P.name+" no puede invocar unidades este turno (Retraso).");render();return;}
+  /* Nerf v130: con Filtro de Spam del rival activo, ninguna ficha Spam puede pagarse como tributo (guarda central: cubre humano, IA y cualquier llamador) */
+  if(spamFiltroActiveAgainst(P)&&tributes.some(function(z){return isSpamToken(P.field[z]);})){ log("🚫 Filtro de Spam: "+P.name+" no puede sacrificar fichas Spam."); render(); return; }
   /* Tag Duel 2v2: los tributos pueden ser cualquier unidad del campo compartido de tu equipo (tuyas o de tu compañero): ya no se filtran por dueño. */
   var id=P.hand[handIdx], c=CARDS[id];
   /* Sin zonas normales libres no hay invocación: si se sacrifica solo la
@@ -10253,10 +10252,10 @@ function resolveProgram(P,handIdx){
       toGY(); drawCard(P); drawCard(P);
       log("📬 Spam Buzón Lleno: "+P.name+" roba 2 cartas (el rival controla 3 o más fichas Spam).");
       break;
-    case "filtroSpam": /* 019 continuo: queda boca arriba; su escudo vive en destroyUnit */
+    case "filtroSpam": /* 019 continuo: queda boca arriba; su efecto vive en la selección de tributos (beginSummon/doSummon/IA) */
       P.hand.splice(P.hand.indexOf(id),1);
       var zf19=P.back.indexOf(null); P.back[zf19]={uid:uid(),id:id,faceDown:false,setTurn:G.turnNo};
-      log("🛡️ Filtro de Spam queda activo en el campo de "+P.name+": las fichas Spam que controle el rival no pueden ser destruidas por efectos del rival.");
+      log("🛡️ Filtro de Spam queda activo en el campo de "+P.name+": las fichas Spam que controle el rival no pueden ser sacrificadas.");
       break;
     case "reportarSpam": { /* 020: destruye TODAS las fichas y roba 1 por cada 2 (redondeo abajo) */
       toGY();
@@ -11803,7 +11802,7 @@ function aiFlipStep(){
 function aiSummonStep(){
   var P=cur(); if(P.normalUsed||P.summonLocked)return;
   var units=P.hand.map(function(id,i){return {id:id,i:i,c:CARDS[id]};}).filter(function(x){return x.c.t==="U";});
-  if(!units.length)return;   var _ownU=function(u){return !!u;}; /* Tag Duel 2v2: para pagar tributos cuentan TODAS las unidades del campo compartido de tu equipo */
+  if(!units.length)return;   var _filtroTribAI=spamFiltroActiveAgainst(P); var _ownU=function(u){return !!u&&!(_filtroTribAI&&isSpamToken(u));}; /* Tag Duel 2v2: para pagar tributos cuentan TODAS las unidades del campo compartido de tu equipo. Nerf v130: con Filtro de Spam del rival activo, las fichas Spam no cuentan ni se eligen como tributos */
   var fieldCount=P.field.filter(_ownU).length, free=firstFreeNormal(P)>=0, best=null;
   if(P.deckKey==="rar"){ /* RAR: prioriza las unidades que ponen pares de Nv 4 en el campo */
     var rarPairs=P.field.filter(function(u){return u&&CARDS[u.id].a==="rar"&&unitLv(P,u)===4&&_ownU(u);}).length;
@@ -11832,7 +11831,7 @@ function aiSummonStep(){
   }
   var tribs=[];
   if(best.need>0){
-    var idxs=P.field.map(function(u,i){return u?i:-1;}).filter(function(i){return i>=0;}) /* Tag Duel 2v2: la IA también puede sacrificar unidades de su compañero (campo compartido) */
+    var idxs=P.field.map(function(u,i){return u&&_ownU(u)?i:-1;}).filter(function(i){return i>=0;}) /* Tag Duel 2v2: la IA también puede sacrificar unidades de su compañero (campo compartido); _ownU ya excluye las fichas bloqueadas por Filtro de Spam */
       .sort(function(a,b){return effAtk(P,P.field[a])-effAtk(P,P.field[b]);});
     tribs=idxs.slice(0,best.need);
   }
